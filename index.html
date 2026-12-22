@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
-  <title>ドパガキイライラゲーム（仮称）</title>
-  <script type="module" crossorigin src="./assets/index-C9fm6uGI.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-4yfdUVuR.css">
+  <title>ドパガキイライラゲーム</title>
+  <script type="module" crossorigin src="./assets/index-l1CLbD0o.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-ByLrpPVi.css">
 </head>
 <body>
   <div id="app">
@@ -26,7 +26,7 @@
     </main>
 
     <section id="screen-title" class="screen">
-      <h1>ドパガキ<br>イライラゲーム<small>（仮称）</small></h1>
+      <h1>ドパガキ<br>イライラゲーム</h1>
       <p id="title-best" class="sub"></p>
       <p id="title-rank" class="sub"></p>
       <p id="title-storage" class="warn" hidden></p>
@@ -96,6 +96,9 @@
     <section id="screen-settings" class="screen" hidden>
       <h2>設定</h2>
       <label class="toggle"><input type="checkbox" id="set-sound"> 効果音</label>
+      <label class="toggle"><input type="checkbox" id="set-bgm"> BGM（ミニゲームの中だけ）</label>
+      <label class="slider" id="set-bgm-volume-row">BGM の音量 <input type="range" id="set-bgm-volume" min="0" max="100" step="10"> <output id="set-bgm-volume-value" for="set-bgm-volume"></output></label>
+      <button type="button" data-act="bgm-preview" id="set-bgm-preview" class="preview" aria-pressed="false">試し聞き</button>
       <label class="toggle" id="set-vibration-row"><input type="checkbox" id="set-vibration"> 振動（対応端末のみ）</label>
       <p id="set-storage" class="note small"></p>
       <div class="menu"><button type="button" data-act="title" class="ghost">もどる</button></div>
