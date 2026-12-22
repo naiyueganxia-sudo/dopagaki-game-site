@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>ドパガキイライラゲーム（仮称）</title>
+  <script type="module" crossorigin src="./assets/index-C9fm6uGI.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-4yfdUVuR.css">
+</head>
+<body>
+  <div id="app">
+    <!-- プレイ画面：ミニゲームの描画（stage）と、緑の正式指示（commands） -->
+    <main id="play" hidden>
+      <div id="stage"></div>
+      <div id="commands" aria-hidden="true"></div>
+      <div id="freeplay-bar" hidden>
+        <p id="freeplay-caption"></p>
+        <div class="row">
+          <button type="button" data-act="fp-repeat">リピート</button>
+          <button type="button" data-act="fp-list">一覧に戻る</button>
+          <button type="button" data-act="fp-title">終了</button>
+        </div>
+      </div>
+    </main>
+
+    <section id="screen-title" class="screen">
+      <h1>ドパガキ<br>イライラゲーム<small>（仮称）</small></h1>
+      <p id="title-best" class="sub"></p>
+      <p id="title-rank" class="sub"></p>
+      <p id="title-storage" class="warn" hidden></p>
+      <div class="menu">
+        <button type="button" data-act="start">スタート</button>
+        <button type="button" data-act="achievements">実績</button>
+        <button type="button" data-act="ranks">称号</button>
+        <button type="button" data-act="settings">設定</button>
+      </div>
+      <p id="title-more" class="note">ミニゲームはこれからも増えていきます。お楽しみに！</p>
+    </section>
+
+    <section id="screen-intro" class="screen" hidden>
+      <div class="rules">
+        <p class="formal">緑色の文字には従え。</p>
+        <p class="formal">次の緑色の指示が出るまで、現在の指示を守り続けろ。</p>
+      </div>
+      <p class="note">緑以外の文字に従うかどうかは自由です。<br>途中で画面から離れる・画面が消えると、ゲームオーバーになります。<br>耐えきったミニゲームは、あとで「実績」から自由に遊べます。</p>
+      <p class="note small">ご注意：光や音の演出があります。無理な長時間プレイは避けてください。記録はこのブラウザの中にだけ保存され、ブラウザのデータを消すと実績や記録が消えることがあります。</p>
+      <p id="intro-wakelock" class="warn" hidden></p>
+      <div class="menu">
+        <button type="button" data-act="begin">はじめる</button>
+        <button type="button" data-act="title" class="ghost">もどる</button>
+      </div>
+    </section>
+
+    <section id="screen-result" class="screen" hidden>
+      <p class="label">耐久時間</p>
+      <p id="result-time" class="time"></p>
+      <p id="result-newbest" class="badge" hidden>自己ベスト更新</p>
+      <p class="label">称号</p>
+      <p id="result-rank" class="rank"></p>
+      <p id="result-newrank" class="badge" hidden>新しい称号を獲得！</p>
+      <p id="result-best" class="sub"></p>
+      <dl class="cause">
+        <dt>理由</dt><dd id="result-reason"></dd>
+      </dl>
+      <div class="violated">
+        <p class="label">違反した指示（このランは終了しました）</p>
+        <p id="result-command"></p>
+      </div>
+      <p id="result-storage" class="warn" hidden></p>
+      <div class="menu">
+        <button type="button" data-act="retry">リトライ</button>
+        <button type="button" data-act="share" class="share">Xで結果をポスト</button>
+        <button type="button" data-act="title" class="ghost">タイトル</button>
+      </div>
+    </section>
+
+    <section id="screen-achievements" class="screen" hidden>
+      <h2>実績</h2>
+      <p class="note">耐えきったミニゲームは、ここで自由に遊べます。<br>我慢した操作を、思いきり楽しもう！</p>
+      <p id="ach-count" class="sub"></p>
+      <ul id="ach-list"></ul>
+      <p class="note small">記録はこの端末のブラウザ内にだけ保存されます。ブラウザのデータ消去や、しばらくサイトを開かなかった場合（Safari では7日間）などに、消えることがあります。</p>
+      <div class="menu"><button type="button" data-act="title" class="ghost">もどる</button></div>
+    </section>
+
+    <section id="screen-ranks" class="screen" hidden>
+      <h2>称号</h2>
+      <p id="rank-count" class="sub"></p>
+      <ol id="rank-list"></ol>
+      <p class="note small">称号は、ランの結果（耐えた時間）に応じて手に入ります。まだ手に入れていない称号は分かりません。</p>
+      <div class="menu"><button type="button" data-act="title" class="ghost">もどる</button></div>
+    </section>
+
+    <section id="screen-settings" class="screen" hidden>
+      <h2>設定</h2>
+      <label class="toggle"><input type="checkbox" id="set-sound"> 効果音</label>
+      <label class="toggle" id="set-vibration-row"><input type="checkbox" id="set-vibration"> 振動（対応端末のみ）</label>
+      <p id="set-storage" class="note small"></p>
+      <div class="menu"><button type="button" data-act="title" class="ghost">もどる</button></div>
+    </section>
+
+    <!-- 横向きのとき（I-001・案）：今有効な緑の指示を見せたまま、縦向きに戻すよう促す -->
+    <div id="rotate" hidden>
+      <div id="rotate-commands"></div>
+      <p>縦向きに戻してください</p>
+    </div>
+  </div>
+</body>
+</html>
