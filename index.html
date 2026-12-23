@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <title>ドパガキイライラゲーム</title>
-  <script type="module" crossorigin src="./assets/index-l1CLbD0o.js"></script>
+  <script type="module" crossorigin src="./assets/index-_mXHdO1Q.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-ByLrpPVi.css">
 </head>
 <body>
@@ -96,6 +96,8 @@
     <section id="screen-settings" class="screen" hidden>
       <h2>設定</h2>
       <label class="toggle"><input type="checkbox" id="set-sound"> 効果音</label>
+      <label class="slider" id="set-sfx-volume-row">効果音の音量 <input type="range" id="set-sfx-volume" min="0" max="100" step="10"> <output id="set-sfx-volume-value" for="set-sfx-volume"></output></label>
+      <button type="button" data-act="sfx-preview" id="set-sfx-preview" class="preview" aria-label="効果音の試し聞き">試し聞き</button>
       <label class="toggle"><input type="checkbox" id="set-bgm"> BGM（ミニゲームの中だけ）</label>
       <label class="slider" id="set-bgm-volume-row">BGM の音量 <input type="range" id="set-bgm-volume" min="0" max="100" step="10"> <output id="set-bgm-volume-value" for="set-bgm-volume"></output></label>
       <button type="button" data-act="bgm-preview" id="set-bgm-preview" class="preview" aria-pressed="false">試し聞き</button>
