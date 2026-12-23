@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <title>ドパガキイライラゲーム</title>
-  <script type="module" crossorigin src="./assets/index-DlIjJQOj.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-mq_ERe_2.css">
+  <script type="module" crossorigin src="./assets/index-seJTaVTA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BrqM87GE.css">
 </head>
 <body>
   <div id="app">
@@ -30,6 +30,7 @@
       <h1>ドパガキ<br>イライラゲーム</h1>
       <p id="title-best" class="sub"></p>
       <p id="title-rank" class="sub"></p>
+      <p id="title-newtitle" class="badge" hidden></p>
       <p id="title-storage" class="warn" hidden></p>
       <div class="menu">
         <button type="button" data-act="start">スタート</button>
@@ -61,6 +62,7 @@
       <p class="label">称号</p>
       <p id="result-rank" class="rank"></p>
       <p id="result-newrank" class="badge" hidden>新しい称号を獲得！</p>
+      <p id="result-newtitles" class="badge" hidden></p>
       <p id="result-best" class="sub"></p>
       <dl class="cause">
         <dt>理由</dt><dd id="result-reason"></dd>
@@ -81,16 +83,47 @@
       <h2>実績</h2>
       <p class="note">耐えきったミニゲームは、ここで自由に遊べます。<br>我慢した操作を、思いきり楽しもう！</p>
       <p id="ach-count" class="sub"></p>
+      <p id="ach-newtitle" class="badge" hidden></p>
+      <div id="ach-tools">
+        <div class="ach-search">
+          <input id="ach-query" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" placeholder="ゲームや実績の名前でさがす" aria-label="ゲームや実績の名前でさがす">
+          <button type="button" id="ach-clear" aria-label="検索の文字を消す" hidden>×</button>
+        </div>
+        <div class="ach-chips" role="group" aria-label="絞り込み">
+          <button type="button" data-ach-filter="all" aria-pressed="true">すべて</button>
+          <button type="button" data-ach-filter="playable" aria-pressed="false">遊べる</button>
+          <button type="button" data-ach-filter="partial" aria-pressed="false">途中</button>
+          <button type="button" data-ach-filter="none" aria-pressed="false">まだ</button>
+        </div>
+        <div class="ach-status">
+          <span id="ach-hits" aria-live="polite"></span>
+          <button type="button" id="ach-order" aria-pressed="false">新しく解放した順</button>
+        </div>
+      </div>
       <ul id="ach-list"></ul>
+      <p id="ach-empty" class="note" hidden></p>
       <p class="note small">記録はこの端末のブラウザ内にだけ保存されます。ブラウザのデータ消去や、しばらくサイトを開かなかった場合（Safari では7日間）などに、消えることがあります。</p>
       <div class="menu"><button type="button" data-act="title" class="ghost">もどる</button></div>
     </section>
 
     <section id="screen-ranks" class="screen" hidden>
       <h2>称号</h2>
+      <p id="title-current" class="sub"></p>
+      <p class="label">耐えた時間の称号</p>
       <p id="rank-count" class="sub"></p>
       <ol id="rank-list"></ol>
-      <p class="note small">称号は、ランの結果（耐えた時間）に応じて手に入ります。まだ手に入れていない称号は分かりません。</p>
+      <p class="label">集めた実績の称号</p>
+      <p id="ach-title-count" class="sub"></p>
+      <ol id="ach-title-list"></ol>
+      <p class="note small">耐えた時間の称号は、ランの結果（耐えた時間）に応じて手に入ります。集めた実績の称号は、解放した実績の数に応じて手に入ります。まだ手に入れていない称号は分かりません。<br>手に入れた称号を押すと、タイトル画面に出す称号を選べます。</p>
+      <!-- 取った称号を押したときの選択（D-074）。「？？？」は押せない -->
+      <div id="title-menu" class="sheet" role="dialog" aria-labelledby="title-menu-name" hidden>
+        <p id="title-menu-name" class="rank"></p>
+        <div class="menu">
+          <button type="button" data-act="title-equip" id="title-equip">この称号をつける</button>
+          <button type="button" data-act="title-menu-close" class="ghost">やめる</button>
+        </div>
+      </div>
       <div class="menu"><button type="button" data-act="title" class="ghost">もどる</button></div>
     </section>
 
